@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você... ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-base: #ff4d6d;
+            --rosa-escuro: #c9184a;
+            --branco: #ffffff;
+            --rosa-claro: #fff0f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--rosa-base);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Música --- */
+        .music-control {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            background: var(--branco);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: var(--rosa-base);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* --- Layout --- */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* --- Galeria Interativa --- */
+        .photo-area {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 300px;
+            background: var(--branco);
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .compliment-tag {
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            color: var(--rosa-base);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .arrow {
+            background: none;
+            border: 2px solid var(--branco);
+            color: var(--branco);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .arrow:active { transform: scale(0.9); background: var(--branco); color: var(--rosa-base); }
+        .prev { left: -10px; }
+        .next { right: -10px; }
+
+        /* --- Texto Humanizado --- */
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--branco);
+        }
+
+        /* --- Botão --- */
+        .btn-main {
+            background: var(--branco);
+            color: var(--rosa-base);
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        #secret-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 3px solid var(--branco);
+            font-style: italic;
+            animation: slideIn 0.5s ease;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            padding-bottom: 40px;
+        }
+
+        /* --- Animações --- */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            animation: fly 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(110vh) rotate(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="player" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <button class="music-control" onclick="playAudio()">Clique aqui ❤️</button>
+
+    <div class="container">
+        <h1>Para você minha princesa ❤️</h1>
+        <p class="subtitle">Com um toque de amor.</p>
+
+        <!-- Parte da Foto Interativa -->
+        <div class="photo-area">
+            
+            <div class="photo-frame" id="frame">
+                <!-- COLOQUE SUA FOTO AQUI -->
+                <img src="gabylindonaaa.jpg" alt="Foto dela">
+                <div class="compliment-tag" id="tag">Linda</div>
+            </div>
+        </div>
+
+        <!-- Texto Humanizado -->
+        <div class="card">
+            <p>Você é uma pessoa muito incrivel minha gatona, você merece o mundo</p>
+            <p>Eu sempre fico aqui sorrindo feito bobo toda vez que chega notificação sua kkkkkk. Você tem um alguma coisa diferente que sempre me faz lembrar de você sabe?</p>
+            <p>Eu realmente estou gostando muito de te conhecer, De verdade. Espero que goste meu amor. 💖</p>
+            
+            
+            <button class="btn-main" onclick="reveal()">Eu Te Adoro 🤍</button>
+            
+            <div id="secret-msg">
+                "Só queria que você soubesse que você faz o meu dia ser muito mais leve. ❤️ "
+            </div>
+        </div>
+
+        <footer>
+            Feito com carinho, pensando em você 💖
+        </footer>
+    </div>
+
+    <script>
+     
+
+        // --- Revelar Mensagem ---
+        function reveal() {
+            document.getElementById('secret-msg').style.display = 'block';
+            for(let i=0; i<15; i++) setTimeout(createHeart, i * 150);
+        }
+
+        // --- Música ---
+        function playAudio() {
+            const p = document.getElementById('player');
+            if(p.paused) {
+                p.play();
+                document.querySelector('.music-control').innerHTML = "⏸ Pausar";
+            } else {
+                p.pause();
+                document.querySelector('.music-control').innerHTML = "▶ Clique aqui ❤️";
+            }
+        }
+
+        // --- Corações Flutuantes ---
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = ['🤍', '✨', '❤️', '🌸'][Math.floor(Math.random() * 4)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 2000);
+
+        // --- Clique na tela ---
+        window.addEventListener('click', (e) => {
+            if(e.target.tagName !== 'BUTTON') {
+                const burst = document.createElement('div');
+                burst.className = 'heart';
+                burst.style.position = 'absolute';
+                burst.innerHTML = '✨';
+                burst.style.left = e.pageX + 'px';
+                burst.style.top = e.pageY + 'px';
+                document.body.appendChild(burst);
+                setTimeout(() => burst.remove(), 1000);
+            }
+        });
+    </script>
+</body>
+</html>
